@@ -7,37 +7,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root{
-    --bg: #12151a;
-    --bg-soft: #181c22;
-    --card: #1b1f24;
-    --card-border: #323942;
-    --soft-border: rgba(255,255,255,0.08);
-    --soft-border-hover: rgba(255,255,255,0.16);
-    --label: #1b1f24;
-    --label-text: #e8edf1;
-    --label-chip: #262c34;
-    --label-dim: #7c8995;
-    --label-border: #3a414c;
-    --accent: #4e93cc;
-    --accent-dim: #366e9e;
+    --bg: #F3F5F7;
+    --bg-soft: #EAEDF0;
+    --card: #FFFFFF;
+    --card-border: #DCE1E6;
+    --soft-border: rgba(20,24,28,0.08);
+    --soft-border-hover: rgba(20,24,28,0.16);
+    --label: #FFFFFF;
+    --label-text: #1E242B;
+    --label-chip: #EDF0F3;
+    --label-dim: #67727C;
+    --label-border: #DCE1E6;
+    --accent: #2A6FB0;
+    --accent-dim: #1E5586;
     --accent-2: #8fd1a8;
-    --on-accent: #0f1d29;
+    --on-accent: #FFFFFF;
     --on-accent-2: #0a2419;
-    --text: #e8edf1;
-    --text-dim: #7c8995;
-    --ok: #3fbf6f;
-    --off: #ef4a5c;
-    --img-bg: #242a31;
+    --text: #1E242B;
+    --text-dim: #67727C;
+    --ok: #17824a;
+    --off: #c92f3c;
+    --img-bg: #E7EBEE;
     --radius: 14px;
     --grad-accent: linear-gradient(160deg, var(--accent) 0%, var(--accent-dim) 100%);
     --grad-lime: linear-gradient(135deg, #b9e3c7, var(--accent-2) 60%, #67a883);
-    --grad-ok: linear-gradient(160deg, var(--ok) 0%, #2e9c58 100%);
-    --shadow-accent: 0 3px 10px rgba(0,0,0,0.35);
-    --shadow-ok: 0 3px 10px rgba(0,0,0,0.35);
-    --shadow-soft: 0 4px 20px rgba(0,0,0,0.4);
+    --grad-ok: linear-gradient(160deg, var(--ok) 0%, #0f6b3c 100%);
+    --shadow-accent: 0 3px 10px rgba(20,24,28,0.18);
+    --shadow-ok: 0 3px 10px rgba(20,24,28,0.18);
+    --shadow-soft: 0 4px 20px rgba(20,24,28,0.12);
     --glass: rgba(27,31,36,0.55);
   }
   *{ box-sizing:border-box; }
@@ -68,13 +67,18 @@
     border-bottom: 1px solid var(--card-border);
   }
   .header-inner{ max-width: 1200px; margin: 0 auto; }
-  .brand-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .brand-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
   .brand-row h1{
     font-family:'Archivo Black', sans-serif;
     font-size: clamp(20px, 5vw, 26px);
     margin:0; letter-spacing: -0.5px;
     color: var(--text);
+    display:flex; align-items:center; gap:9px;
+    cursor: pointer;
   }
+  body.en-listado .info-strip,
+  body.en-listado .banner-promo{ display:none; }
+  .brand-row .logo-img{ height: clamp(20px, 5.4vw, 27px); width:auto; display:block; }
   .brand-row .tag{ color: var(--accent); }
   .brand-row small{ color: var(--text-dim); font-size: 12.5px; font-weight: 500; }
 
@@ -97,10 +101,9 @@
   .pill-filters-row{ display:flex; gap:9px; margin-top:10px; }
   .btn-pill-filtro{
     flex:1;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 6px rgba(0,0,0,0.18);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 6px rgba(20,24,28,0.06);
     color: var(--text);
     border-radius: 999px;
     padding: 13px 14px;
@@ -122,9 +125,8 @@
 
   .panel-pildoras{
     display:none;
-    background: rgba(255,255,255,0.04);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--card);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
     padding: 14px;
     margin-top: 10px;
@@ -132,14 +134,13 @@
   .panel-pildoras.open{ display:block; }
   .pildoras-grupo{ display:flex; flex-wrap:wrap; gap:9px; }
   .pildora{
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
     color: var(--text);
     border-radius: 999px;
-    padding: 12px 17px;
-    min-height: 44px;
-    font-size: 14.5px;
+    padding: 9px 14px;
+    min-height: 36px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background .15s ease, border-color .15s ease;
@@ -173,84 +174,75 @@
 
   /* ---- franja de envíos, separada arriba ---- */
   .info-strip{
-    display:flex;
-    background: rgba(63,191,111,0.08);
-    border: 1px solid rgba(63,191,111,0.28);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 14px;
+    display:flex; gap: 8px;
+    margin-bottom: 22px;
   }
   .info-strip span{
     flex:1; min-width:0;
-    padding: 6px 5px;
+    background: #E7F5EC;
+    border: 1px solid #A9D9BB;
+    border-radius: 8px;
+    padding: 8px 6px;
     text-align:center;
     font-size: 9.5px;
     font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--ok);
-    line-height:1.25;
-    border-right: 1px solid rgba(63,191,111,0.2);
+    line-height:1.3;
   }
-  .info-strip span:last-child{ border-right:none; }
 
   /* ---- ticket de descuentos ---- */
   .banner-promo{
-    background: var(--bg);
-    border: 1.5px solid var(--accent);
+    background: #2B313A;
+    border: 1px solid #2B313A;
     border-radius: 10px;
-    margin-bottom: 18px;
-    overflow: hidden;
+    margin-bottom: 28px;
     position: relative;
-    box-shadow: var(--shadow-soft);
+    --text: #FFFFFF;
+    --text-dim: #AEB7C0;
+    --card-border: #3D4450;
+    --accent: #6FAEE0;
   }
-  .promo-top{ padding: 13px 14px; }
+  .promo-top{ padding: 16px 14px; }
   .promo-top .promo-tag{
     font-family:'Archivo Black', sans-serif;
-    font-size: 13px; letter-spacing:0.01em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 10px;
-  }
-  .promo-grid{ display:grid; grid-template-columns: 0.78fr 1.11fr 1.11fr; gap:6px; position:relative; }
-  .promo-item{
-    text-align:center; padding: 8px 3px; border-radius: 8px; min-width:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    background: var(--card);
-    border: 1px solid var(--soft-border);
-  }
-  .promo-item .promo-eyebrow{
-    font-size: 8px; font-weight:700; letter-spacing:0.06em;
-    text-transform: uppercase; color: var(--text-dim);
-  }
-  .promo-item .promo-figure{
-    font-family:'Archivo Black', sans-serif; font-size: 22px; line-height:1.1;
-    color: var(--text); margin-top: 2px;
-  }
-  .promo-item .promo-caption{
-    font-family:'Archivo Black', sans-serif;
-    font-size: 9.5px; letter-spacing:0.02em; color: var(--text); margin-top: 2px;
-    text-transform: uppercase;
-  }
-  .promo-item .promo-price{
-    margin-top: 7px;
-    font-family:'Archivo Black', sans-serif; font-size: 10.5px;
-    letter-spacing:0.01em;
-    text-transform: uppercase;
+    font-size: 14.5px; letter-spacing:0.03em; text-transform: uppercase;
+    color: var(--text); margin-bottom: 12px;
     white-space: nowrap;
   }
-  .promo-item .promo-price .monto{ color: var(--accent); }
-  .promo-item .promo-price .unidad{ color: var(--text-dim); }
-
-  .promo-item.destacado,
-  .promo-item.destacado-max{ border: 1px solid var(--accent); }
-  .promo-item.destacado .promo-figure,
-  .promo-item.destacado-max .promo-figure{ color: var(--accent); }
-  .promo-item.destacado-max .promo-price .monto{ color: var(--accent); }
-
+  .promo-niveles{ display:flex; gap:10px; }
+  .promo-nivel{
+    flex:1; min-width:0; text-align:center;
+    background: rgba(111,174,224,0.14);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 8px;
+  }
+  .promo-nivel-figura{
+    font-family:'Archivo Black', sans-serif; font-size: 22px; line-height:1.1; font-weight:900;
+    color: var(--text); text-transform: uppercase;
+  }
+  .promo-nivel-precio{
+    font-family:'Archivo Black', sans-serif; font-size: 19px; font-weight:900;
+    color: var(--accent); margin-top: 6px; letter-spacing:0.01em;
+  }
+  .promo-minimo-wrap{ display:flex; justify-content:center; margin-bottom: 12px; }
+  .promo-minimo{
+    display:inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px; font-weight:800; letter-spacing:0.02em; text-transform:uppercase;
+    color: var(--text);
+  }
   .promo-nota{
-    font-size: 11.5px; color: var(--text-dim); line-height:1.4; margin-top: 14px;
+    font-size: 13.5px; color: var(--text); line-height:1.4; text-align:center; margin-top: 10px;
   }
 
   .seccion-label{
     font-size: 12px; letter-spacing: 0.08em; color: var(--text-dim); font-weight:700;
-    margin: 0 0 12px 2px;
+    margin: 0 0 14px 2px;
   }
 
   .tiles-grid{
@@ -262,6 +254,30 @@
   @media (min-width: 560px){ .tiles-grid{ grid-template-columns: repeat(4, 1fr); } }
   @media (min-width: 820px){ .tiles-grid{ grid-template-columns: repeat(5, 1fr); } }
   @media (min-width: 1040px){ .tiles-grid{ grid-template-columns: repeat(6, 1fr); } }
+
+  .info-ayuda{ margin-top: 44px; }
+  .info-ayuda .seccion-label{ margin-top: 34px; }
+  .info-ayuda .seccion-label:first-child{ margin-top: 0; }
+
+  .pasos-comprar{
+    background: transparent; border: none;
+    padding: 0;
+    display:flex; flex-direction:column; gap: 18px;
+  }
+  .paso-comprar{ display:flex; align-items:flex-start; gap: 12px; }
+  .paso-num{
+    flex-shrink:0; width: 20px; height: 20px; border-radius: 50%;
+    border: 1px solid var(--accent-dim); color: var(--accent);
+    background: transparent;
+    font-weight: 800; font-size: 11px; line-height:18px; text-align:center;
+  }
+  .paso-txt{ font-size: 13.5px; line-height:1.5; color: var(--text); padding-top: 1px; }
+
+  .aviso-despacho{
+    font-size: 13px; line-height:1.6; color: var(--text-dim);
+    background: transparent; border: none; border-left: 2px solid var(--accent-dim);
+    border-radius: 0; padding: 1px 0 1px 14px;
+  }
 
   .tile{
     background: var(--label);
@@ -314,8 +330,8 @@
   }
   .modelo-pills-row::-webkit-scrollbar{ display:none; }
   .modelo-pill{
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
     color: var(--text-dim);
     border-radius: 999px;
     padding: 6px 13px;
@@ -371,6 +387,8 @@
   .card .precio{ font-size: 16.5px; font-weight:800; color: var(--label-text); }
   .card .precio-linea{ display:none; }
   .card .precio.sin-precio{ font-family: 'Inter', sans-serif; font-size: 11.5px; color: var(--label-dim); font-weight:600; }
+  .card .precio-original-tachado{ display:block; font-size: 11px; color: var(--label-dim); text-decoration: line-through; font-weight:600; }
+  .card .precio.precio-liquidacion-destacado{ color: var(--off); }
 
   .talles-label{ display:none; }
   .talles{
@@ -428,6 +446,7 @@
     transform: translate(-50%,-50%);
     width: min(440px, calc(100% - 24px));
     max-height: min(92vh, 760px);
+    max-height: min(92dvh, 760px);
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
@@ -439,16 +458,26 @@
   }
   .modal-detalle.open{ display:flex; }
   .modal-detalle-header{
-    padding: 16px 16px 10px;
-    display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    padding: 12px 12px 10px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
     border-bottom: 1px solid var(--card-border);
   }
   .modal-detalle-header .titulo{
-    color: var(--accent); font-weight:800; font-size: 13px; letter-spacing:0.03em;
+    color: var(--accent); font-weight:800; font-size: 12px; letter-spacing:0.03em;
   }
   .modal-detalle-close{
-    background:none; border:none; color: var(--text); font-size: 22px; cursor:pointer; line-height:1;
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    color: var(--text-dim);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 15px; line-height:1;
+    cursor:pointer;
+    flex-shrink:0;
+    transition: background 0.15s, color 0.15s;
   }
+  .modal-detalle-close:hover{ background: var(--label-chip); color: var(--text); }
   .modal-detalle-body{ padding: 18px; overflow-y:auto; flex:1; }
   .modal-detalle-foto{
     width:100%; aspect-ratio: 1/1; max-height: 320px;
@@ -458,9 +487,31 @@
   }
   .modal-detalle-foto img{ width:100%; height:100%; object-fit: contain; }
   .modal-detalle-nombre{ font-size: 20px; font-weight:800; margin: 0 0 6px; line-height:1.3; }
-  .modal-detalle-precio{ font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 24px; color: var(--accent); margin-bottom: 16px; }
+  .modal-detalle-precio{ font-family:'JetBrains Mono', monospace; font-weight:900; font-size: 26px; color: var(--accent); margin-bottom: 16px; }
+  .modal-detalle-precio-original-tachado{ font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 15px; color: var(--text-dim); text-decoration: line-through; margin-bottom: 2px; }
+  .modal-detalle-precio.modal-detalle-precio-liquidacion{ color: var(--off); }
   .modal-detalle-precio.sin-precio{ font-family:'Inter',sans-serif; font-size:14px; color:var(--text-dim); font-weight:600; }
   .modal-detalle-label{ font-size: 14px; color: var(--text-dim); margin-bottom: 12px; }
+  .modal-detalle-talles-preview{
+    display:flex; flex-wrap:wrap; gap:7px;
+    margin: 2px 0 14px;
+  }
+  .talle-preview-chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px; font-weight:700;
+    min-width: 36px; height: 32px;
+    border-radius: 8px; padding: 0 8px;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-soft);
+    color: var(--text);
+    cursor:pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .talle-preview-chip:hover{ border-color: var(--accent); }
+  .talle-preview-chip.activo{ background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .talle-preview-chip.agotado{ opacity:0.35; text-decoration: line-through; cursor:default; }
+  .talle-preview-chip .cant-badge{ font-size:11px; }
 
   .fila-talle{
     display:flex; align-items:center; justify-content:space-between;
@@ -586,6 +637,10 @@
     font-size: 14px; color: var(--text); font-weight:700;
   }
   .resumen-row.resumen-total strong{ font-family:'JetBrains Mono', monospace; font-size: 19px; }
+  .resumen-nota-envio{
+    font-size: 11px; color: var(--off); font-style: italic;
+    text-align: right; margin-top: 4px; line-height:1.4;
+  }
 
   .minimo-aviso{
     font-size: 13.5px; color: var(--off); background: rgba(230,72,79,0.12);
@@ -637,7 +692,7 @@
   .total-nota{ font-size: 11px; color: var(--text-dim); margin-bottom: 9px; line-height:1.4; }
 
   .btn-pedido{
-    width:100%; background: var(--grad-ok); color:#06210f; border:none; border-radius:9px;
+    width:100%; background: var(--grad-ok); color:#fff; border:none; border-radius:9px;
     box-shadow: var(--shadow-ok);
     padding: 12px; min-height:44px; font-weight:700; font-size: 14px; cursor:pointer;
     display:flex; align-items:center; justify-content:center; gap:8px;
@@ -647,7 +702,7 @@
   .btn-pedido:disabled{ background: var(--card-border); box-shadow:none; color: var(--text-dim); cursor:not-allowed; }
 
   .btn-vaciar{
-    width:100%; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color: var(--text-dim);
+    width:100%; background: var(--bg-soft); border:1px solid var(--card-border); color: var(--text-dim);
     border-radius:9px; padding: 10px; min-height:38px; font-size: 12px; cursor:pointer; margin-top:7px;
   }
 
@@ -672,22 +727,49 @@
   .form-input:focus, .form-select:focus{ border-color: var(--accent); }
   .form-select{ cursor:pointer; }
   .form-select option{ background: var(--bg-soft); color: var(--text); }
-  .aviso-envio{
-    display:flex; align-items:flex-start; gap: 9px;
-    font-size: 12px; line-height:1.5; color: var(--text);
-    background: rgba(78,147,204,0.1); border: 1px solid var(--accent);
-    border-radius: 9px; padding: 10px 12px; margin: 2px 0 14px;
+  .nota-envio-pago{
+    font-size: 11px; color: var(--text-dim); text-align:center;
+    margin-bottom: 8px; line-height:1.4;
   }
-  .aviso-envio b{ color: var(--text); }
-  .aviso-envio-check{
+
+  .aviso-liquidacion{
+    display:none; align-items:flex-start; gap: 9px;
+    font-size: 12px; line-height:1.5; color: var(--text);
+    background: rgba(239,74,92,0.1); border: 1px solid var(--off);
+    border-radius: 9px; padding: 10px 12px; margin: 0 0 14px;
+  }
+  .aviso-liquidacion b{ color: var(--text); }
+  .aviso-liquidacion-check{
     flex-shrink:0; width:17px; height:17px; border-radius:4px; margin-top:1px;
-    background: var(--accent); color: var(--on-accent);
+    background: var(--off); color:#fff;
     font-size:12px; font-weight:900; line-height:17px; text-align:center;
+  }
+
+  .tile.tile-liquidacion{ border-color: var(--off); background: rgba(239,74,92,0.08); }
+  .tile.tile-liquidacion .tile-info{ border-top-color: rgba(239,74,92,0.35); }
+  .tile.tile-liquidacion .tile-nombre{ color: var(--off); }
+  .tile.tile-liquidacion .tile-count{ color: var(--off); opacity:0.8; }
+
+  .chip-liquidacion{
+    position:absolute; top:8px; right:8px; z-index:2;
+    background: var(--off); color:#fff;
+    font-size:9.5px; font-weight:800; letter-spacing:0.02em;
+    padding:3px 7px; border-radius:5px; text-transform:uppercase;
+  }
+  .chip-liquidacion-inline{
+    display:inline-block; background: var(--off); color:#fff;
+    font-size:8.5px; font-weight:800; letter-spacing:0.02em;
+    padding:2px 5px; border-radius:4px; text-transform:uppercase; vertical-align:1px;
+  }
+  .modal-detalle-chip-liquidacion{
+    display:inline-block; background: var(--off); color:#fff;
+    font-size:11px; font-weight:800; letter-spacing:0.02em;
+    padding:3px 8px; border-radius:5px; text-transform:uppercase; margin-bottom:8px;
   }
 
   .resumen-pedido-chip{
     display:flex; justify-content:space-between; align-items:center;
-    background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
+    background: var(--bg-soft); border: 1px solid var(--card-border);
     border-radius: 10px; padding: 9px 12px; margin-bottom: 16px;
   }
   .resumen-pedido-chip .label{ font-size: 12.5px; color: var(--text-dim); }
@@ -710,19 +792,22 @@
     .banner-ver-todos .sub{ font-size: 10px; }
     .banner-ver-todos .arrow{ font-size: 15px; }
 
-    .info-strip{ margin-bottom: 10px; }
-    .info-strip span{ padding: 5px 4px; font-size: 8.5px; }
+    .info-strip{ margin-bottom: 18px; gap:6px; }
+    .info-strip span{ font-size: 8.5px; padding: 7px 4px; }
 
-    .banner-promo{ margin-bottom: 14px; }
-    .promo-top{ padding: 10px 11px; }
-    .promo-top .promo-tag{ font-size: 11px; margin-bottom: 7px; }
-    .promo-grid{ gap: 5px; }
-    .promo-item{ padding: 6px 2px; }
-    .promo-item .promo-eyebrow{ font-size: 7px; }
-    .promo-item .promo-figure{ font-size: 18px; }
-    .promo-item .promo-caption{ font-size: 8px; }
-    .promo-item .promo-price{ font-size: 9px; margin-top: 5px; }
-    .promo-nota{ font-size: 10px; margin-top: 10px; }
+    .banner-promo{ margin-bottom: 22px; }
+    .promo-top .promo-tag{ font-size: clamp(8px, 2.6vw, 11px); letter-spacing:0.005em; margin-bottom: 9px; }
+    .promo-niveles{ gap: 8px; }
+    .promo-nivel{ padding: 8px 6px; }
+    .promo-nivel-figura{ font-size: 17px; }
+    .promo-nivel-precio{ font-size: 16px; margin-top: 5px; }
+    .promo-minimo-wrap{ margin-bottom: 9px; }
+    .promo-minimo{ font-size: 10.5px; padding: 5px 13px; }
+    .promo-nota{ font-size: 11px; margin-top: 8px; }
+
+    .info-ayuda{ margin-top: 34px; }
+    .info-ayuda .seccion-label{ margin-top: 28px; }
+    .pasos-comprar{ gap: 15px; }
 
     .header-sticky{ padding: 9px 12px 10px; }
     .search-row input{ padding: 10px 14px; min-height: 40px; font-size: 16px; }
@@ -733,7 +818,7 @@
 
     .panel-pildoras{ padding: 10px; margin-top: 8px; }
     .pildoras-grupo{ gap: 7px; }
-    .pildora{ padding: 8px 13px; min-height: 34px; font-size: 12.5px; }
+    .pildora{ padding: 6px 11px; min-height: 30px; font-size: 11.5px; }
 
     .modelo-pill{ padding: 5px 10px; font-size: 11px; }
     .modelo-pills-row{ gap:6px; }
@@ -746,39 +831,32 @@
   <div class="header-top">
     <div class="header-inner">
       <div class="brand-row">
-        <h1>GIANZA <span class="tag">Mayorista</span></h1>
+        <h1 id="logo-home-btn"><img src="data:image/png;base64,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" alt="GIANZA" class="logo-img"> <span class="tag">Mayorista</span></h1>
         <small id="total-info">cargando…</small>
       </div>
 
       <div class="info-strip">
-        <span>DESPACHOS LUN / MIÉ / VIE</span>
-        <span>ENVÍO CABA Y GBA EN EL DÍA</span>
-        <span>ENVÍOS A TODO EL PAÍS</span>
+        <span>ENVÍO EN EL DÍA CABA/GBA (PIDIENDO ANTES DE LAS 12:00HS)</span>
+        <span>VÍA CARGO O CORREO ARGENTINO A TODO EL PAÍS</span>
       </div>
 
       <div class="banner-promo">
         <div class="promo-top">
-          <div class="promo-tag">Descuentos por cantidad</div>
-          <div class="promo-grid">
-            <div class="promo-item">
-              <div class="promo-figure">3</div>
-              <div class="promo-caption">Pares</div>
-              <div class="promo-eyebrow">Compra mínima</div>
+          <div class="promo-tag">Descuentos por cantidad en zapatillas de adultos</div>
+          <div class="promo-minimo-wrap">
+            <div class="promo-minimo">Mínimo de compra: 3 pares</div>
+          </div>
+          <div class="promo-niveles">
+            <div class="promo-nivel">
+              <div class="promo-nivel-figura">6 pares</div>
+              <div class="promo-nivel-precio">-$2.000 c/u</div>
             </div>
-            <div class="promo-item destacado">
-              <div class="promo-eyebrow">Llevando</div>
-              <div class="promo-figure">6</div>
-              <div class="promo-caption">Pares adulto</div>
-              <div class="promo-price"><span class="monto">-$2.000</span> <span class="unidad">por par</span></div>
-            </div>
-            <div class="promo-item destacado-max">
-              <div class="promo-eyebrow">Llevando</div>
-              <div class="promo-figure">12</div>
-              <div class="promo-caption">Pares adulto</div>
-              <div class="promo-price"><span class="monto">-$4.000</span> <span class="unidad">por par</span></div>
+            <div class="promo-nivel">
+              <div class="promo-nivel-figura">12 pares</div>
+              <div class="promo-nivel-precio">-$4.000 c/u</div>
             </div>
           </div>
-          <!-- <div class="promo-nota">VÁLIDO SÓLO EN ZAPATILLAS DE ADULTO. El descuento se aplica automáticamente al final del pedido, según la CANTIDAD TOTAL DE PARES DE ADULTO que lleves.</div> -->
+          <div class="promo-nota">Podés mezclar modelos y talles, no hace falta que sean iguales.</div>
         </div>
       </div>
     </div>
@@ -819,6 +897,43 @@
 
     <div class="seccion-label">CATEGORIAS</div>
     <div class="tiles-grid" id="tiles-grid"></div>
+
+    <div class="info-ayuda">
+      <div class="seccion-label">¿CÓMO COMPRAR?</div>
+      <div class="pasos-comprar">
+        <div class="paso-comprar">
+          <div class="paso-num">1</div>
+          <div class="paso-txt">Elegí la marca o categoría y mirá los modelos.</div>
+        </div>
+        <div class="paso-comprar">
+          <div class="paso-num">2</div>
+          <div class="paso-txt">Elegí un modelo, el talle y la cantidad.</div>
+        </div>
+        <div class="paso-comprar">
+          <div class="paso-num">3</div>
+          <div class="paso-txt">Tocá "Ver pedido" para revisar todo antes de enviar.</div>
+        </div>
+        <div class="paso-comprar">
+          <div class="paso-num">4</div>
+          <div class="paso-txt">Completá tus datos y enviá el pedido por WhatsApp. Se abre con todo escrito y listo para enviar.</div>
+        </div>
+      </div>
+
+      <div class="seccion-label">DÍAS DE DESPACHO</div>
+      <div class="aviso-despacho">
+        Tomamos pedidos todos los días. Despachamos los lunes, miércoles y viernes.
+      </div>
+
+      <div class="seccion-label">ENVÍOS EN EL DÍA</div>
+      <div class="aviso-despacho">
+        Si sos de CABA/GBA te llega en el mismo día realizando tu pedido antes de las 12:00&nbsp;hs. Pasado ese horario, sale en el próximo despacho.
+      </div>
+
+      <div class="seccion-label">ENVÍOS A TODO EL PAÍS</div>
+      <div class="aviso-despacho">
+        Para el resto del país, enviamos por Vía Cargo o Correo Argentino a la sucursal que elijas.
+      </div>
+    </div>
   </div>
 
   <!-- ============ VISTA LISTADO ============ -->
@@ -828,6 +943,10 @@
       <div class="listado-titulo" id="listado-titulo">Todos los modelos</div>
       <div class="listado-count" id="listado-count"></div>
       <div class="modelo-pills-row" id="modelo-pills-row"></div>
+    </div>
+    <div class="aviso-liquidacion" id="aviso-liquidacion">
+      <span class="aviso-liquidacion-check">&#10003;</span>
+      <div id="aviso-liquidacion-texto">Estos pares están en perfecto estado. Los liquidamos por renovación de stock. Este precio no es acumulable con el descuento por cantidad (6 o 12 pares).</div>
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty-state" id="empty-state" style="display:none;">No encontramos zapatillas con esa búsqueda.</div>
@@ -893,6 +1012,7 @@
       </form>
     </div>
     <div class="drawer-footer">
+      <div class="nota-envio-pago">El envío y la forma de pago se coordinan por WhatsApp.</div>
       <button class="btn-pedido" id="btn-enviar-pedido" disabled>Enviar pedido por WhatsApp</button>
       <button class="btn-vaciar" id="btn-volver-carrito">← Volver al carrito</button>
     </div>
@@ -912,6 +1032,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const WHATSAPP_NUMERO = "5491128375698";
 
@@ -933,8 +1054,11 @@ function descuentoPorCantidadAdulto(totalParesAdulto){
 // Cuenta para el descuento todo lo que NO sea explícitamente Ojotas/Infantil/Nike Mind.
 // Así, un producto sin categoria asignada en el admin (el caso más común) sigue contando
 // como par "adulto" en vez de quedar afuera del descuento por error.
+// Los pares en liquidación tampoco cuentan: ese precio ya está rebajado y no se
+// acumula con el descuento por cantidad (6 o 12 pares).
 const CATEGORIAS_SIN_DESCUENTO = ["Ojotas", "Infantil", "Nike Mind"];
-function cuentaParaDescuentoAdulto(categoria){
+function cuentaParaDescuentoAdulto(categoria, liquidacion){
+  if(liquidacion) return false;
   return !CATEGORIAS_SIN_DESCUENTO.includes(categoria);
 }
 
@@ -945,6 +1069,7 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Tarjetas de la pantalla de inicio: marcas propias + categorías especiales.
 // tipo "marca" filtra por el campo marca; tipo "categoria" filtra por el campo categoria.
 const TILES = [
+  { label: "LIQUIDACIÓN", tipo: "liquidacion", valor: true },
   { label: "ADIDAS",      tipo: "marca",     valor: "ADIDAS" },
   { label: "NIKE",        tipo: "marca",     valor: "NIKE" },
   { label: "JORDAN",      tipo: "marca",     valor: "JORDAN" },
@@ -984,6 +1109,9 @@ function coincideConTile(p, tile){
   if(tile.tipo === "marca"){
     return p.marca === tile.valor && p.categoria === "Adulto";
   }
+  if(tile.tipo === "liquidacion"){
+    return enLiquidacion(p);
+  }
   return p.categoria === tile.valor;
 }
 
@@ -991,6 +1119,8 @@ function coincideConTile(p, tile){
 let vista = "home"; // "home" | "listado"
 let filtroMarca = "";
 let filtroCategoria = "";
+let filtroLiquidacion = false;
+let ajustesLiquidacion = { activa: false, texto_cartel: '' }; // se carga de verdad en init()
 let filtroTalle = "";
 let filtroModelo = "";
 let tituloListado = "Todos los modelos";
@@ -1002,6 +1132,27 @@ function formatoPrecio(p){
   return `<div class="precio-bloque"><span class="precio">$${p.toLocaleString('es-AR')}</span><div class="precio-linea"></div></div>`;
 }
 function money(n){ return `$${n.toLocaleString('es-AR')}`; }
+
+// un producto está "en liquidación" solo si tiene un precio_liquidacion cargado
+// y ese precio es menor al precio normal (si el admin sube el precio normal
+// por debajo del de liquidación por error, esto lo desactiva solo, sin romper nada)
+function enLiquidacion(p){
+  return !!(p && p.precio_liquidacion && p.precio_liquidacion > 0 && p.precio && p.precio_liquidacion < p.precio);
+}
+// precio que paga el cliente: el de liquidación si corresponde, si no el normal
+function precioEfectivo(p){
+  return enLiquidacion(p) ? p.precio_liquidacion : p.precio;
+}
+function formatoPrecioProducto(p){
+  if(enLiquidacion(p)){
+    return `<div class="precio-bloque">
+      <span class="precio-original-tachado">$${p.precio.toLocaleString('es-AR')}</span>
+      <span class="precio precio-liquidacion-destacado">$${p.precio_liquidacion.toLocaleString('es-AR')}</span>
+      <div class="precio-linea"></div>
+    </div>`;
+  }
+  return formatoPrecio(p.precio);
+}
 
 // defensa extra: si algún dato de un producto (nombre, marca, foto) tuviera caracteres raros
 // (por carga manual o por una cuenta de admin comprometida), que no rompan ni ejecuten nada acá
@@ -1081,12 +1232,12 @@ function sincronizarCarritoConCatalogo(){
       cantidad = stockActual;
       reducidos.push(`${item.nombre} (talle ${item.talle}): ahora ${cantidad} disponibles`);
     }
-    if(item.precio !== p.precio){
+    if(item.precio !== precioEfectivo(p)){
       precioActualizado.push(item.nombre);
     }
     nuevoCart.push({
-      id: p.id, nombre: p.nombre, marca: p.marca, precio: p.precio, foto: p.foto,
-      talle: item.talle, cantidad, stock: stockActual, categoria: p.categoria || null
+      id: p.id, nombre: p.nombre, marca: p.marca, precio: precioEfectivo(p), foto: p.foto,
+      talle: item.talle, cantidad, stock: stockActual, categoria: p.categoria || null, liquidacion: enLiquidacion(p)
     });
   });
 
@@ -1107,6 +1258,7 @@ function mostrarHome(){
   vista = "home";
   filtroMarca = "";
   filtroCategoria = "";
+  filtroLiquidacion = false;
   filtroTalle = "";
   filtroModelo = "";
   modoVerTodos = false;
@@ -1115,6 +1267,7 @@ function mostrarHome(){
   actualizarPildorasSeleccionadas();
   document.getElementById('vista-home').style.display = "block";
   document.getElementById('vista-listado').style.display = "none";
+  document.body.classList.remove('en-listado');
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
@@ -1123,7 +1276,9 @@ function mostrarListado(titulo){
   tituloListado = titulo;
   document.getElementById('vista-home').style.display = "none";
   document.getElementById('vista-listado').style.display = "block";
+  document.body.classList.add('en-listado');
   document.getElementById('listado-titulo').textContent = titulo;
+  document.getElementById('aviso-liquidacion').style.display = filtroLiquidacion ? "flex" : "none";
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   renderModeloPills();
   aplicarFiltros();
@@ -1131,8 +1286,9 @@ function mostrarListado(titulo){
 
 document.getElementById('btn-volver').addEventListener('click', mostrarHome);
 document.getElementById('btn-volver-abajo').addEventListener('click', mostrarHome);
+document.getElementById('logo-home-btn').addEventListener('click', mostrarHome);
 document.getElementById('btn-ver-todos').addEventListener('click', () => {
-  filtroMarca = ""; filtroCategoria = ""; filtroModelo = "";
+  filtroMarca = ""; filtroCategoria = ""; filtroLiquidacion = false; filtroModelo = "";
   modoVerTodos = true;
   mostrarListado("Todos los modelos");
 });
@@ -1140,7 +1296,11 @@ document.getElementById('btn-ver-todos').addEventListener('click', () => {
 // ---------- tiles de la home ----------
 function renderTiles(){
   const cont = document.getElementById('tiles-grid');
-  cont.innerHTML = TILES.map(tile => {
+  const tilesAMostrar = TILES.filter(tile => {
+    if(tile.tipo !== "liquidacion") return true;
+    return ajustesLiquidacion.activa && productos.some(p => enLiquidacion(p));
+  });
+  cont.innerHTML = tilesAMostrar.map(tile => {
     const matches = productos.filter(p => coincideConTile(p, tile));
 
     let fotoPortada = null;
@@ -1158,8 +1318,9 @@ function renderTiles(){
     const fotoHtml = fotoPortada
       ? `<img src="${escapeHtml(fotoPortada)}" alt="${escapeHtml(tile.label)}" loading="lazy" />`
       : `<span class="sin">Sin foto</span>`;
+    const claseExtra = tile.tipo === "liquidacion" ? " tile-liquidacion" : "";
     return `
-      <div class="tile" data-tipo="${tile.tipo}" data-valor="${tile.valor}" data-label="${tile.label}">
+      <div class="tile${claseExtra}" data-tipo="${tile.tipo}" data-valor="${tile.valor}" data-label="${tile.label}">
         <div class="tile-photo">${fotoHtml}</div>
         <div class="tile-info">
           <div class="tile-nombre">${tile.label}</div>
@@ -1178,6 +1339,7 @@ document.getElementById('tiles-grid').addEventListener('click', (e) => {
   const label = tile.dataset.label;
   filtroMarca = tipo === "marca" ? valor : "";
   filtroCategoria = tipo === "categoria" ? valor : "";
+  filtroLiquidacion = tipo === "liquidacion";
   filtroModelo = "";
   modoVerTodos = false;
   mostrarListado(label);
@@ -1257,6 +1419,7 @@ document.getElementById('pildoras-marca').addEventListener('click', (e) => {
   if(!btn) return;
   filtroMarca = btn.dataset.valor;
   filtroCategoria = ""; // una marca puntual reemplaza un filtro de categoria previo
+  filtroLiquidacion = false;
   filtroModelo = "";
   modoVerTodos = false;
   cerrarPaneles();
@@ -1311,12 +1474,13 @@ function render(lista){
       <div class="card" data-card-id="${p.id}">
         <div class="photo-wrap">
           ${agotadoTotal ? '<span class="badge-agotado-total">AGOTADO</span>' : ''}
+          ${enLiquidacion(p) ? '<span class="chip-liquidacion">Liquidación</span>' : ''}
           ${fotoHtml}
         </div>
         <div class="body">
           <span class="marca">${escapeHtml(p.marca) || '—'}</span>
           <h3>${escapeHtml(p.nombre)}</h3>
-          ${formatoPrecio(p.precio)}
+          ${formatoPrecioProducto(p)}
           ${agotadoTotal ? '' : `
           <div class="talles-label">Talles</div>
           <div class="talles">${tallesHtml}</div>`}
@@ -1365,6 +1529,7 @@ function aplicarFiltros(){
     // navegar por marca excluye ojotas/infantiles/nike mind: esas solo aparecen en su propia categoria
     if(filtroMarca && (p.marca !== filtroMarca || p.categoria !== "Adulto")) return false;
     if(filtroCategoria && p.categoria !== filtroCategoria) return false;
+    if(filtroLiquidacion && !enLiquidacion(p)) return false;
     // el talle filtrado tiene que tener stock real, no alcanza con que exista el talle
     if(filtroTalle && !p.talles.some(t => t.talle === filtroTalle && t.stock > 0)) return false;
     // pastilla de modelo (solo tiene sentido dentro de una marca puntual)
@@ -1527,8 +1692,8 @@ function agregarAlCarrito(pid, talle, cantidad){
     existente.stock = stockTalle;
   }else{
     cart.push({
-      id: p.id, nombre: p.nombre, marca: p.marca, precio: p.precio,
-      foto: p.foto, talle: talle, cantidad: Math.min(cantidad, stockTalle), stock: stockTalle, categoria: p.categoria || null
+      id: p.id, nombre: p.nombre, marca: p.marca, precio: precioEfectivo(p),
+      foto: p.foto, talle: talle, cantidad: Math.min(cantidad, stockTalle), stock: stockTalle, categoria: p.categoria || null, liquidacion: enLiquidacion(p)
     });
   }
   guardarCarrito();
@@ -1562,9 +1727,24 @@ function renderModalDetalle(p){
   const fotoHtml = p.foto
     ? `<img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nombre)}">`
     : `<span class="noimg">Sin foto</span>`;
-  const precioHtml = p.precio
-    ? `<div class="modal-detalle-precio">$${p.precio.toLocaleString('es-AR')}</div>`
-    : `<div class="modal-detalle-precio sin-precio">Consultar precio</div>`;
+  let precioHtml;
+  if(enLiquidacion(p)){
+    precioHtml = `<div class="modal-detalle-precio-original-tachado">$${p.precio.toLocaleString('es-AR')}</div><div class="modal-detalle-precio modal-detalle-precio-liquidacion">$${p.precio_liquidacion.toLocaleString('es-AR')}</div>`;
+  }else if(p.precio){
+    precioHtml = `<div class="modal-detalle-precio">$${p.precio.toLocaleString('es-AR')}</div>`;
+  }else{
+    precioHtml = `<div class="modal-detalle-precio sin-precio">Consultar precio</div>`;
+  }
+
+  // preview rápido de todos los talles (incluye agotados, apagados) para que
+  // de un vistazo se entienda el rango completo de números y cuáles ya tenés elegidos.
+  const previewHtml = p.talles.map(t => {
+    const enCarrito = cart.filter(i => i.id === p.id && i.talle === t.talle).reduce((a,i) => a + i.cantidad, 0);
+    const disponibleParaAgregar = Math.max(t.stock - enCarrito, 0);
+    const agotado = disponibleParaAgregar === 0;
+    const cant = detalleCantidades[t.talle] || 0;
+    return `<button class="talle-preview-chip ${agotado ? 'agotado' : ''} ${cant > 0 ? 'activo' : ''}" data-talle="${escapeHtml(t.talle)}" ${agotado ? 'disabled' : ''}>${escapeHtml(t.talle)}${cant > 0 ? `<span class="cant-badge">×${cant}</span>` : ''}</button>`;
+  }).join('');
 
   // solo mostramos los talles que todavia tienen stock: los agotados no suman
   // nada util en esta pantalla y solo ocupan lugar.
@@ -1591,8 +1771,11 @@ function renderModalDetalle(p){
 
   body.innerHTML = `
     <div class="modal-detalle-foto">${fotoHtml}</div>
+    ${enLiquidacion(p) ? '<div class="modal-detalle-chip-liquidacion">Liquidación</div>' : ''}
     <div class="modal-detalle-nombre">${escapeHtml(p.nombre)}</div>
     ${precioHtml}
+    ${enLiquidacion(p) ? '<div style="font-size:11.5px; color:var(--text-dim); margin:-2px 0 8px;">En perfecto estado, se liquida por renovación de stock. No acumula con el descuento por cantidad.</div>' : ''}
+    <div class="modal-detalle-talles-preview">${previewHtml}</div>
     <div class="modal-detalle-label">Seleccioná la cantidad por talle:</div>
     ${filasHtml}
   `;
@@ -1615,9 +1798,10 @@ document.getElementById('modal-detalle-body').addEventListener('click', (e) => {
 
   const btnSum = e.target.closest('.btn-sum');
   const btnRest = e.target.closest('.btn-rest');
-  if(!btnSum && !btnRest) return;
+  const btnPreview = e.target.closest('.talle-preview-chip:not(.agotado)');
+  if(!btnSum && !btnRest && !btnPreview) return;
 
-  const talle = (btnSum || btnRest).dataset.talle;
+  const talle = (btnSum || btnRest || btnPreview).dataset.talle;
   const talleObj = p.talles.find(t => t.talle === talle);
   if(!talleObj) return;
 
@@ -1625,7 +1809,7 @@ document.getElementById('modal-detalle-body').addEventListener('click', (e) => {
   const disponibleParaAgregar = Math.max(talleObj.stock - enCarrito, 0);
 
   const actual = detalleCantidades[talle] || 0;
-  if(btnSum && actual < disponibleParaAgregar){
+  if((btnSum || btnPreview) && actual < disponibleParaAgregar){
     detalleCantidades[talle] = actual + 1;
   }else if(btnRest && actual > 0){
     detalleCantidades[talle] = actual - 1;
@@ -1673,7 +1857,7 @@ function actualizarBadge(){
 // calcula todo lo necesario del carrito: pares totales, pares adulto, descuento vigente y totales en $
 function calcularTotalesCarrito(){
   const totalPares = cart.reduce((acc, i) => acc + i.cantidad, 0);
-  const totalParesAdulto = cart.reduce((acc, i) => acc + (cuentaParaDescuentoAdulto(i.categoria) ? i.cantidad : 0), 0);
+  const totalParesAdulto = cart.reduce((acc, i) => acc + (cuentaParaDescuentoAdulto(i.categoria, i.liquidacion) ? i.cantidad : 0), 0);
   const descuentoPorPar = descuentoPorCantidadAdulto(totalParesAdulto);
 
   let totalNumerico = 0;
@@ -1681,7 +1865,7 @@ function calcularTotalesCarrito(){
   let hayConsultar = false;
   cart.forEach(i => {
     if(!i.precio){ hayConsultar = true; return; }
-    const aplicaDescuento = cuentaParaDescuentoAdulto(i.categoria) && descuentoPorPar > 0;
+    const aplicaDescuento = cuentaParaDescuentoAdulto(i.categoria, i.liquidacion) && descuentoPorPar > 0;
     const precioUnit = aplicaDescuento ? Math.max(i.precio - descuentoPorPar, 0) : i.precio;
     totalNumerico += precioUnit * i.cantidad;
     subtotalSinDescuento += i.precio * i.cantidad;
@@ -1700,7 +1884,7 @@ function renderDrawer(){
     body.innerHTML = '<div class="drawer-empty">Todavía no agregaste nada.<br>Elegí talle y sumá zapatillas al pedido.</div>';
   }else{
     const itemsHtml = cart.map((item, idx) => {
-      const aplicaDescuento = cuentaParaDescuentoAdulto(item.categoria) && descuentoPorPar > 0 && item.precio;
+      const aplicaDescuento = cuentaParaDescuentoAdulto(item.categoria, item.liquidacion) && descuentoPorPar > 0 && item.precio;
       let lineaPrecio;
       if(!item.precio){
         lineaPrecio = 'A consultar';
@@ -1716,7 +1900,7 @@ function renderDrawer(){
         <div class="cart-item">
           ${fotoHtml}
           <div class="cart-item-info">
-            <div class="nombre">${escapeHtml(item.nombre)}</div>
+            <div class="nombre">${escapeHtml(item.nombre)}${item.liquidacion ? ' <span class="chip-liquidacion-inline">Liquidación</span>' : ''}</div>
             <div class="detalle">Talle: ${escapeHtml(item.talle)} — <span class="precio-linea">${lineaPrecio}</span></div>
             ${enElTope ? `<div class="stock-limite">Quedan ${item.stock} en stock</div>` : ''}
           </div>
@@ -1745,6 +1929,7 @@ function renderDrawer(){
       `;
     }
     filasHtml += `<div class="resumen-row resumen-total"><span>Total a pagar</span><strong class="verde">${money(totalNumerico)}</strong></div>`;
+    filasHtml += `<div class="resumen-nota-envio">*No incluye envío, se cotiza aparte por WhatsApp*</div>`;
 
     body.innerHTML = itemsHtml + `<div class="resumen-carrito">${pillHtml}${filasHtml}</div>`;
   }
@@ -1883,10 +2068,6 @@ selectEntrega.addEventListener('change', (e) => {
       <div class="form-group">
         <label class="form-label">Código postal<span class="req-star">*</span></label>
         <input type="text" class="form-input digits-only-input" id="input-cp" placeholder="CP (números)" autocomplete="off">
-      </div>
-      <div class="aviso-envio">
-        <span class="aviso-envio-check">&#10003;</span>
-        <div><b>El costo del envío no está incluido en el total.</b> Te lo confirmamos por WhatsApp junto con la respuesta a tu pedido.</div>
       </div>
     `;
   }else if(val === 'Vía Cargo'){
@@ -2110,7 +2291,7 @@ btnEnviarPedido.addEventListener('click', () => {
 
   const detallePedido = cart.map(i => ({
     producto_id: i.id, nombre: i.nombre, marca: i.marca, talle: i.talle,
-    cantidad: i.cantidad, precio: i.precio, categoria: i.categoria || null
+    cantidad: i.cantidad, precio: i.precio, categoria: i.categoria || null, liquidacion: !!i.liquidacion
   }));
 
   sb.from('pedidos').insert({
@@ -2130,19 +2311,36 @@ async function init(){
   cargarCarrito();
   actualizarBadge();
 
+  // las dos consultas de arranque no dependen una de la otra: se piden en
+  // paralelo para no sumar sus tiempos de espera uno atrás del otro.
+  let resProductos, resAjustes;
   try{
-    const { data, error } = await sb.from('productos').select('*').eq('visible', true).order('id', { ascending: false });
-    if(error) throw error;
-    productosTodos = (data || []).map(p => ({
-      ...p,
-      talles: p.talles || [],
-      stockTotal: (p.talles || []).reduce((acc, t) => acc + (t.stock || 0), 0)
-    }));
-    // el catálogo público no muestra productos sin ningún talle con stock
-    productos = productosTodos.filter(p => p.stockTotal > 0);
+    [resProductos, resAjustes] = await Promise.all([
+      sb.from('productos').select('*').eq('visible', true).order('id', { ascending: false }),
+      sb.from('ajustes_liquidacion').select('*').eq('id', true).maybeSingle()
+    ]);
   }catch(e){
     document.getElementById('total-info').textContent = 'Error cargando el catálogo';
     return;
+  }
+
+  if(resProductos.error){
+    document.getElementById('total-info').textContent = 'Error cargando el catálogo';
+    return;
+  }
+  productosTodos = (resProductos.data || []).map(p => ({
+    ...p,
+    talles: p.talles || [],
+    stockTotal: (p.talles || []).reduce((acc, t) => acc + (t.stock || 0), 0)
+  }));
+  // el catálogo público no muestra productos sin ningún talle con stock
+  productos = productosTodos.filter(p => p.stockTotal > 0);
+
+  if(resAjustes && !resAjustes.error && resAjustes.data){
+    ajustesLiquidacion = { activa: !!resAjustes.data.activa, texto_cartel: resAjustes.data.texto_cartel || '' };
+    if(ajustesLiquidacion.texto_cartel){
+      document.getElementById('aviso-liquidacion-texto').textContent = ajustesLiquidacion.texto_cartel;
+    }
   }
 
   sincronizarCarritoConCatalogo();
